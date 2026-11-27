@@ -30,12 +30,21 @@ holds the entity profiles shown to the LLM (5.5.2).
 
 ## Stages 1-2
 
-Stages 1 and 2 are ContrastEA ("Cross-lingual Long-tailed Entity Alignment in Knowledge Graphs", anonymous
-submission under review at ICLR 2026) and SE-GNN (Meng et al., 2025, arXiv 2503.20801), each trained with its own loss
-plus the Background Ranking loss of DBP2.0 (Sun et al., ACL 2021), which keeps a training dangling entity at the
-same average distance from a random sample of entities of the other graph, so that none of them is close, and each with the margin detector of DBP2.0 (thesis 3.5-3.7). Their code is
-not in this repository: it is the authors' code with the Background Ranking term added, and it is not ours to
-release. Their outputs are public: the release
+Stages 1 and 2 are two existing models, designed by other authors:
+- ContrastEA ("Cross-lingual Long-tailed Entity Alignment in Knowledge Graphs", anonymous submission under
+  review at ICLR 2026), which aligns entities by their names;
+- SE-GNN (Meng et al., 2025, arXiv 2503.20801), which aligns them by the graph structure.
+
+What we changed: we added to the loss of both models the Background Ranking term of DBP2.0 (Sun et al., ACL 2021),
+which keeps a training dangling entity at the same average distance from a random sample of entities of the other
+graph, so that none of them is close, and we gave both the margin detector of DBP2.0 (thesis 3.5-3.7).
+
+Why their code is not here: we reimplemented ContrastEA from its paper and SE-GNN from the authors' code, and
+both share an evaluation module ported from OpenEA. Part of that code is not ours to relicense: the SE-GNN
+repository has no licence, and OpenEA is under GPL-3.0, so neither can be released under the MIT licence of this
+repository. To still let anyone rerun Stages 3-7 and check the results of the thesis, we release the outputs of
+the two models instead:
+the release
 [`embeddings`](https://github.com/SimoTursi/Dangling-Aware-Cross-Lingual-Entity-Alignment/releases/tag/embeddings)
 holds, for every dataset and fold, the two files Stage 3 reads, `ce_fold<N>.npz` and `segnn_fold<N>.npz`
 (`uris`: the entity URIs, `embeds`: one vector per URI):
