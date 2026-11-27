@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Data, rebuilt by fetch/ (DBpedia dumps in fetch/cache/, datasets in data/)
+data/
+fetch/cache/
+
+# Pipeline outputs and job logs
+logs/
