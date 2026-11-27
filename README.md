@@ -146,4 +146,5 @@ Stages 1-2, the same files the thesis used; a retraining of Stages 1-2 would not
 
 The code is released under the MIT licence (`LICENSE`). The datasets are derived from DBpedia and distributed in
 the release `datasets` under CC BY-SA 3.0, one of the two licences of DBpedia (the other is the GNU Free
-Documentation License).
+Documentation License). The embeddings in the release `embeddings` are computed from these datasets and are
+distributed under the same licence, CC BY-SA 3.0.
